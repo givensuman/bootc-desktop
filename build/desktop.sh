@@ -3,7 +3,7 @@
 echo "::group:: ===$(basename "$0")==="
 set -euo pipefail
 
-dnf5 install -y @cosmic-desktop-environment
+dnf5 -y install @cosmic-desktop-environment
 systemctl enable cosmic-greeter.service
 systemctl mask com.system76.Scheduler.service
 
@@ -16,7 +16,7 @@ DESKTOP_PACKAGES=(
     google-noto-fonts-all
 )
 
-dnf5 install -y "${DESKTOP_PACKAGES[@]}"
+dnf5 -y install "${DESKTOP_PACKAGES[@]}"
 
 EXCLUDED_PACKAGES=(
     cosmic-store  # Prefer GTK alternatives

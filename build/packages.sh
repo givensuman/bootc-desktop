@@ -3,7 +3,7 @@
 echo "::group:: ===$(basename "$0")==="
 set -euo pipefail
 
-dnf5 install -y --nogpgcheck \
+dnf5 -y install --nogpgcheck \
     --repofrompath "terra,https://repos.fyralabs.com/terra\$releasever" \
     terra-release
 
@@ -30,7 +30,7 @@ GUI_PACKAGES=(
     ghostty
 )
 
-dnf5 install -y "${CLI_PACKAGES[@]}" "${GUI_PACKAGES[@]}"
+dnf5 -y install "${CLI_PACKAGES[@]}" "${GUI_PACKAGES[@]}"
 
 dnf5 -y copr disable awood/bat-extras
 

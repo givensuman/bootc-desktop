@@ -110,4 +110,9 @@ for entry in "${RUNTIMES[@]}"; do
         "$sep" "${entry%%//*}" "${entry##*//}" >>"$PREINSTALL_FILE"
 done
 
+flatpak install \
+    'https://flatpak.ladybird.org/ladybird.flatpakref' \
+    --noninteractive \
+    --ostree-verbose
+
 echo "::endgroup::"
