@@ -9,7 +9,7 @@ _go-sudo:
     #!/usr/bin/env bash
     sudo --validate
 
-# Lint the Containerfile and shell scripts
+# Lint build files
 lint:
     #!/usr/bin/env bash
     hadolint Containerfile
@@ -18,19 +18,29 @@ lint:
 # Build the image
 build:
     #!/usr/bin/env bash
-    podman build -t fedora-desktop-image:dev .
+    podman build -t fedora-desktop-image:development .
+
+# Update the system
+update: _go-sudo
+    #!/usr/bin/env bash
+    sudo bootc upgrade
+
+# Layer a temporary mutable filesystem
+overlay: _go-sudo
+    #!/usr/bin/env bash
+    sudo bootc usr-overlay
+
 
 # Build the locally modified image
-build-locally: _go-sudo
+build-locally:
     #!/usr/bin/env bash
-    sudo podman --cgroup-manager=cgroupfs build -t fedora-desktop-image:local -f Containerfile.local
+    podman --cgroup-manager=cgroupfs build -t fedora-desktop-image:localhost -f Containerfile.local
 
 # Rebase to the locally modified image
 switch-locally: _go-sudo build-locally
     #!/usr/bin/env bash
-    # Build with `sudo` for now
-    # sudo podman image scp $(whoami)@localhost::fedora-desktop-image:local root@localhost::
-    sudo bootc switch --transport containers-storage localhost/fedora-desktop-image:local
+    sudo podman --cgroup-manager=cgroupfs build -t fedora-desktop-image:localroot -f Containerfile.local
+    sudo bootc switch --transport containers-storage localhost/fedora-desktop-image:localroot
 
 # Run the GitHub workflow
 ci: _go-sudo
