@@ -1,0 +1,13 @@
+# ---
+# hadolint ignore=DL3007
+FROM ghcr.io/givensuman/fedora-desktop-image:latest
+
+COPY apply.local.sh /tmp/build/apply.local.sh
+RUN chmod +x /tmp/build/apply.local.sh && \
+    /tmp/build/apply.local.sh
+
+COPY build/cleanup.sh /tmp/build/cleanup.sh
+RUN chmod +x /tmp/build/cleanup.sh && \
+    /tmp/build/cleanup.sh
+
+RUN bootc container lint

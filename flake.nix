@@ -24,6 +24,7 @@
             hadolint
             shellcheck
             cosign
+            systemd
           ];
         };
       }
