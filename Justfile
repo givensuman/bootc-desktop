@@ -37,10 +37,15 @@ build-locally:
     podman --cgroup-manager=cgroupfs build -t fedora-desktop-image:localhost -f Containerfile.local
 
 # Rebase to the locally modified image
-switch-locally: _go-sudo build-locally
+switch-locally: _go-sudo
     #!/usr/bin/env bash
     sudo podman --cgroup-manager=cgroupfs build -t fedora-desktop-image:localroot -f Containerfile.local
     sudo bootc switch --transport containers-storage localhost/fedora-desktop-image:localroot
+
+# Rebase to the remote image
+switch-remote: _go-sudo
+    #!/usr/bin/env/bash
+    sudo bootc switch ghcr.io/givensuman/fedora-desktop-image:latest
 
 # Run the GitHub workflow
 ci: _go-sudo
