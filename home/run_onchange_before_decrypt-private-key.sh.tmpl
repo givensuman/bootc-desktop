@@ -1,0 +1,8 @@
+#!/bin/sh
+key="$HOME/.config/chezmoi/key.txt"
+
+if [ ! -f "$key" ]; then
+    umask 077
+    mkdir -p "$(dirname "$key")"
+    chezmoi age decrypt --passphrase --output "$key" "{{ .chezmoi.sourceDir }}/key.txt.age"
+fi
