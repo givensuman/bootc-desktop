@@ -34,7 +34,7 @@ systemctl enable flatpak-preinstall.service
 # https://man.archlinux.org/man/extra/flatpak/flatpak-preinstall.1.en
 mkdir -p /etc/flatpak/preinstall.d
 
-PREINSTALL_FILE="/etc/flatpak/preinstall.d/fedora-desktop.preinstall"
+PREINSTALL_FILE="/etc/flatpak/preinstall.d/bootc-desktop.preinstall"
 touch $PREINSTALL_FILE
 
 DESKTOP_FLATPAKS=(

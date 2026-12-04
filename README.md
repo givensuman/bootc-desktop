@@ -1,6 +1,6 @@
-![fedora-desktop-image logo](./assets/logo.png)
+![bootc-desktop-image logo](./assets/logo.png)
 
-# fedora-desktop-image
+# bootc-desktop-image
 
 a fedora image for my desktop
 
@@ -11,13 +11,13 @@ This is a `bootc` image, meaning it's meant for live systems (or VMs) rather tha
 You can rebase to it from another `bootc` system with:
 
 ```bash
-SRC=ghcr.io/givensuman/fedora-desktop-image
+SRC=ghcr.io/givensuman/bootc-desktop-image
 cosign verify --key cosign.pub "$SRC"
 sudo bootc switch "$SRC"
 ```
 
 ```bash
-chezmoi init givensuman/fedora-desktop-image \
+chezmoi init givensuman/bootc-desktop-image \
 	--apply \
 	--recurse-submodules \
 	--exclude=encrypted \
@@ -28,9 +28,9 @@ chezmoi init givensuman/fedora-desktop-image \
 
 ### See Also
 
-[givensuman/fedora-nix-image](https://github.com/givensuman/fedora-nix-image)
+[givensuman/bootc-nix-image](https://github.com/givensuman/bootc-nix-image)
 
-[givensuman/fedora-akmods-image](https://github.com/givensuman/fedora-akmods-image)
+[givensuman/bootc-akmods-image](https://github.com/givensuman/bootc-akmods-image)
 
 ### License
 

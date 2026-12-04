@@ -1,8 +1,8 @@
 # ---
 # hadolint ignore=DL3007
-FROM ghcr.io/givensuman/fedora-akmods-image:latest AS akmods
+FROM ghcr.io/givensuman/bootc-akmods-image:latest AS akmods
 # hadolint ignore=DL3007
-FROM ghcr.io/givensuman/fedora-nix-image:latest AS nix
+FROM ghcr.io/givensuman/bootc-nix-image:latest AS nix
 # hadolint ignore=DL3007
 FROM quay.io/fedora/fedora-bootc
 
