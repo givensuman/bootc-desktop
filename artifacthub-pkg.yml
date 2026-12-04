@@ -1,13 +1,15 @@
 # https://github.com/artifacthub/hub/blob/master/docs/metadata/artifacthub-pkg.yml
 version: v1.0.0
 name: bootcdesktopimage
-alternativeName: bootc-desktop-image
 displayName: bootc-desktop-image
-createdAt: 12/1/26
+createdAt: 2000-01-01T00:00:00Z
 description: a bootc image for my desktop
 logoURL: https://github.com/givensuman/bootc-desktop-image/blob/main/files/usr/share/plymouth/themes/spinner/watermark.png
 license: MIT
 homeURL: https://github.com/givensuman/bootc-desktop-image
+containersImages:
+  - name: bootc
+    image: ghcr.io/givensuman/bootc-desktop-image:latest
 maintainers:
   - name: Given Suman
     email: givensuman@duck.com
