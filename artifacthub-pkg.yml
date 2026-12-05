@@ -4,8 +4,7 @@ name: bootcdesktopimage
 displayName: bootc-desktop-image
 createdAt: 2000-01-01T00:00:00Z
 description: a bootc image for my desktop
-logoURL: https://github.com/givensuman/bootc-desktop-image/blob/main/files/usr/share/plymouth/themes/spinner/watermark.png
-license: MIT
+logoURL: https://raw.githubusercontent.com/givensuman/bootc-desktop-image/refs/heads/main/files/usr/share/plymouth/themes/spinner/watermark.png
 homeURL: https://github.com/givensuman/bootc-desktop-image
 containersImages:
   - name: bootc
@@ -15,4 +14,4 @@ maintainers:
     email: givensuman@duck.com
 screenshots:
   - title: bootc-desktop-image screenshot
-    url: https://github.com/givensuman/bootc-desktop-image/blob/main/assets/screenshot.png
+    url: https://raw.githubusercontent.com/givensuman/bootc-desktop-image/refs/heads/main/assets/screenshot.png
