@@ -2,8 +2,6 @@
 
 # bootc-desktop-image
 
-a fedora image for my desktop
-
 ### Usage
 
 This is a `bootc` image, meaning it's meant for live systems (or VMs) rather than container environments.
