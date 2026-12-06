@@ -7,6 +7,30 @@ dnf5 -y install @cosmic-desktop-environment
 systemctl enable cosmic-greeter.service
 systemctl mask com.system76.Scheduler.service
 
+flatpak remote-add \
+    --system \
+    --if-not-exists \
+    --ostree-verbose \
+    "flathub" "https://dl.flathub.org/repo/flathub.flatpakrepo"
+flatpak install \
+    --system \
+    --assumeyes \
+    --noninteractive \
+    --ostree-verbose \
+    "flathub" "runtime/org.freedesktop.Platform/x86_64/25.08"
+
+flatpak remote-add \
+    --system \
+    --if-not-exists \
+    --ostree-verbose \
+    "cosmic" "https://apt.pop-os.org/cosmic/cosmic.flatpakrepo"
+flatpak install \
+    --system \
+    --assumeyes \
+    --noninteractive \
+    --ostree-verbose \
+    "cosmic" "io.github.cosmic_utils.weather-applet"
+
 DESKTOP_PACKAGES=(
     wl-clipboard
     age

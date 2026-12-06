@@ -5,11 +5,18 @@ set -euo pipefail
 
 mkdir -p /etc/systemd/system
 
-# Create flatpak-preinstall.service
+# Redundancy
+flatpak remote-add \
+    --system \
+    --if-not-exists \
+    --ostree-verbose \
+    "flathub" "https://dl.flathub.org/repo/flathub.flatpakrepo"
+
 # https://github.com/ublue-os/bluefin/blob/main/system_files/shared/usr/lib/systemd/system/flatpak-preinstall.service
 cat <<\EOF >>/etc/systemd/system/flatpak-preinstall.service
 [Unit]
 Description=Preinstall Flatpaks
+After=flatpak-add-fedora-repos.service
 After=network-online.target
 Wants=network-online.target
 ConditionPathExists=/usr/bin/flatpak
@@ -18,7 +25,7 @@ StartLimitIntervalSec=600
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/flatpak preinstall -y --ostree-verbose
+ExecStart=/usr/bin/flatpak preinstall --assumeyes --noninteractive --ostree-verbose
 RemainAfterExit=true
 Restart=on-failure
 RestartSec=30
@@ -41,6 +48,7 @@ DESKTOP_FLATPAKS=(
     org.mozilla.firefox
     io.podman_desktop.PodmanDesktop
     com.spotify.Client
+    com.visualstudio.code
     io.github.milkshiift.GoofCord
     de.haeckerfelix.Fragments
     org.nickvision.tubeconverter
@@ -52,6 +60,7 @@ DESKTOP_FLATPAKS=(
     org.localsend.localsend_app
     org.freecad.FreeCAD
     com.mojang.Minecraft
+    dev.bitritter.BitRitter
 )
 
 GTK_FLATPAKS=(
@@ -110,6 +119,8 @@ for entry in "${RUNTIMES[@]}"; do
         "$sep" "${entry%%//*}" "${entry##*//}" >>"$PREINSTALL_FILE"
 done
 
+# Ladybird alpha build; incorporate differently on release
+# https://ladybird.org/download/
 flatpak install \
     'https://flatpak.ladybird.org/ladybird.flatpakref' \
     --noninteractive \

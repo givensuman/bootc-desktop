@@ -1,5 +1,5 @@
 [Unit]
-Description=Update the dconf database onboot
+Description=Update the dconf database on boot
 Documentation=https://github.com/coreos/rpm-ostree/issues/1944
 
 [Service]

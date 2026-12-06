@@ -5,4 +5,4 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/flatpak update --system --noninteractive --assumeyes
+ExecStart=/usr/bin/flatpak update --system --assumeyes --noninteractive --ostree-verbose
