@@ -1,15 +1,11 @@
 # ---
 # hadolint ignore=DL3007
-FROM ghcr.io/givensuman/bootc-akmods-image:latest AS akmods
-# hadolint ignore=DL3007
 FROM ghcr.io/givensuman/bootc-nix-image:latest AS nix
 # hadolint ignore=DL3007
-FROM quay.io/fedora/fedora-bootc
+FROM ghcr.io/givensuman/bootc-akmods-image:latest
 
-COPY --from=akmods /usr/share/modules/akmods /tmp/modules/akmods
 COPY --from=nix /usr/share/modules/nix /tmp/modules/nix
-RUN /tmp/modules/akmods/apply.sh && \
-    /tmp/modules/nix/apply.sh && \
+RUN /tmp/modules/nix/apply.sh && \
     rm -rf /tmp/modules
 
 COPY files/ /
