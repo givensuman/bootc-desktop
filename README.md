@@ -1,6 +1,6 @@
-![bootc-desktop-image logo](./assets/logo.png)
+![bootc-desktop logo](./assets/logo.png)
 
-# bootc-desktop-image
+# bootc-desktop
 
 ### Usage
 
@@ -9,13 +9,13 @@ This is a `bootc` image, meaning it's meant for live systems (or VMs) rather tha
 You can rebase to it from another `bootc` system with:
 
 ```bash
-SRC=ghcr.io/givensuman/bootc-desktop-image
+SRC=ghcr.io/givensuman/bootc-desktop
 cosign verify --key cosign.pub "$SRC"
 sudo bootc switch "$SRC"
 ```
 
 ```bash
-chezmoi init givensuman/bootc-desktop-image \
+chezmoi init givensuman/bootc-desktop \
 	--apply \
 	--recurse-submodules \
 	--exclude=encrypted \
@@ -26,9 +26,9 @@ chezmoi init givensuman/bootc-desktop-image \
 
 ### See Also
 
-[givensuman/bootc-nix-image](https://github.com/givensuman/bootc-nix-image)
+[givensuman/bootc-nix](https://github.com/givensuman/bootc-nix)
 
-[givensuman/bootc-akmods-image](https://github.com/givensuman/bootc-akmods-image)
+[givensuman/bootc-akmods](https://github.com/givensuman/bootc-akmods)
 
 ### License
 

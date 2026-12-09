@@ -1,8 +1,8 @@
 # ---
 # hadolint ignore=DL3007
-FROM ghcr.io/givensuman/bootc-nix-image:latest AS nix
+FROM ghcr.io/givensuman/bootc-nix:latest AS nix
 # hadolint ignore=DL3007
-FROM ghcr.io/givensuman/bootc-akmods-image:latest
+FROM ghcr.io/givensuman/bootc-akmods:latest
 
 COPY --from=nix /usr/share/modules/nix /tmp/modules/nix
 RUN /tmp/modules/nix/apply.sh && \

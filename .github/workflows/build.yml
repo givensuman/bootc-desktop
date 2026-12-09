@@ -29,7 +29,7 @@ jobs:
         with:
           containerfiles: |
             ./Containerfile
-          image: bootc-desktop-image
+          image: bootc-desktop
           tags: latest
 
       - name: Push To GHCR

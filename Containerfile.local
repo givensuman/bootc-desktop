@@ -1,6 +1,6 @@
 # ---
 # hadolint ignore=DL3007
-FROM ghcr.io/givensuman/bootc-desktop-image:latest
+FROM ghcr.io/givensuman/bootc-desktop:latest
 
 COPY apply.local.sh /tmp/build/apply.local.sh
 RUN chmod +x /tmp/build/apply.local.sh && \

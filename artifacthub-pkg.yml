@@ -1,17 +1,17 @@
 # https://github.com/artifacthub/hub/blob/master/docs/metadata/artifacthub-pkg.yml
 version: v1.0.0
-name: bootcdesktopimage
-displayName: bootc-desktop-image
+name: desktop
+displayName: bootc-desktop
 createdAt: 2000-01-01T00:00:00Z
 description: a bootc image for my desktop
-logoURL: https://raw.githubusercontent.com/givensuman/bootc-desktop-image/refs/heads/main/files/usr/share/plymouth/themes/spinner/watermark.png
-homeURL: https://github.com/givensuman/bootc-desktop-image
+logoURL: https://raw.githubusercontent.com/givensuman/bootc-desktop/refs/heads/main/files/usr/share/plymouth/themes/spinner/watermark.png
+homeURL: https://github.com/givensuman/bootc-desktop
 containersImages:
   - name: bootc
-    image: ghcr.io/givensuman/bootc-desktop-image:latest
+    image: ghcr.io/givensuman/bootc-desktop:latest
 maintainers:
   - name: Given Suman
     email: givensuman@duck.com
 screenshots:
-  - title: bootc-desktop-image screenshot
-    url: https://raw.githubusercontent.com/givensuman/bootc-desktop-image/refs/heads/main/assets/screenshot.png
+  - title: bootc-desktop screenshot
+    url: https://raw.githubusercontent.com/givensuman/bootc-desktop/refs/heads/main/assets/screenshot.png
